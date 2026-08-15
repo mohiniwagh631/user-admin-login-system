@@ -13,54 +13,54 @@ function UserLogin() {
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState("");
 
-const handleLogin = async (e) => {
-  e.preventDefault();
-  setError("");
+  const handleLogin = async (e) => {
+    e.preventDefault();
+    setError("");
 
-  // Basic validation
-  if (!email || !password) {
-    setError("Please enter email and password.");
-    return;
-  }
+    // Basic validation
+    if (!email || !password) {
+      setError("Please enter email and password.");
+      return;
+    }
 
-  try {
-    const res = await axios.post(
-      "http://localhost:5000/api/auth/login",
-      {
-        email: email.trim().toLowerCase(),
-        password: password,
-      }
-    );
+    try {
+      const res = await axios.post(
+        `${process.env.REACT_APP_API_URL}/api/auth/login`,
+        {
+          email: email.trim().toLowerCase(),
+          password,
+        }
+      );
 
-    // Save JWT token
-    localStorage.setItem("token", res.data.token);
+      // Save JWT token
+      localStorage.setItem("token", res.data.token);
 
-    // Save logged-in user
-    localStorage.setItem(
-      "currentUser",
-      JSON.stringify(res.data.user)
-    );
+      // Save logged-in user
+      localStorage.setItem(
+        "currentUser",
+        JSON.stringify(res.data.user)
+      );
 
-    // Success Popup
-    await Swal.fire({
-      icon: "success",
-      title: "Login Successful!",
-      text: `Welcome back, ${res.data.user.name}!`,
-      confirmButtonColor: "#16a34a",
-      timer: 1500,
-      showConfirmButton: false,
-    });
+      // Success Popup
+      await Swal.fire({
+        icon: "success",
+        title: "Login Successful!",
+        text: `Welcome back, ${res.data.user.name}!`,
+        confirmButtonColor: "#16a34a",
+        timer: 1500,
+        showConfirmButton: false,
+      });
 
-    // Redirect to Dashboard
-    navigate("/user-dashboard");
+      // Redirect to Dashboard
+      navigate("/user-dashboard");
 
-  } catch (err) {
-    setError(
-      err.response?.data?.message ||
-      "Login failed. Please try again."
-    );
-  }
-};
+    } catch (err) {
+      setError(
+        err.response?.data?.message ||
+        "Login failed. Please try again."
+      );
+    }
+  };
 
   return (
     <div className="auth-page user-theme">

@@ -18,7 +18,9 @@ function AdminDashboard() {
 
   const fetchUsers = async () => {
     try {
-      const res = await axios.get("http://localhost:5000/api/users");
+      const res = await axios.get(
+        `${process.env.REACT_APP_API_URL}/api/users`
+      );
       setUsers(res.data);
     } catch (err) {
       console.log("Error fetching users:", err);
@@ -27,9 +29,8 @@ function AdminDashboard() {
   const toggleStatus = async (id) => {
     try {
       await axios.put(
-        `http://localhost:5000/api/users/${id}/status`
+        `${process.env.REACT_APP_API_URL}/api/users/${id}/status`
       );
-
       fetchUsers();
     } catch (err) {
       console.log(err);
@@ -63,7 +64,7 @@ function AdminDashboard() {
 
         <nav className="admin-nav">
           <button className="active">📊 Dashboard</button>
-          
+
         </nav>
 
         <button className="logout-btn" onClick={handleLogout}>
@@ -108,7 +109,7 @@ function AdminDashboard() {
           </div>
         </section>
 
-        
+
 
         {/* Recent Activity */}
         <section className="admin-section">
@@ -145,62 +146,62 @@ function AdminDashboard() {
           <h3>Registered Users</h3>
 
           <div className="users-table-wrapper">
-          <table className="users-table">
-            <thead>
-              <tr>
-                <th>Name</th>
-                <th>Email</th>
-                <th>Role</th>
-                <th>Status</th>
-                <th>Actions</th>
-              </tr>
-            </thead>
+            <table className="users-table">
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Email</th>
+                  <th>Role</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
 
-            <tbody>
-              {users.length > 0 ? (
-                filteredUsers.map((user) => (
-                  <tr key={user._id}>
-                    <td>{user.name}</td>
-                    <td>{user.email}</td>
-                    <td>{user.role}</td>
-                    <td>{user.status}</td>
-                    <td>
-                      <div className="action-buttons">
+              <tbody>
+                {users.length > 0 ? (
+                  filteredUsers.map((user) => (
+                    <tr key={user._id}>
+                      <td>{user.name}</td>
+                      <td>{user.email}</td>
+                      <td>{user.role}</td>
+                      <td>{user.status}</td>
+                      <td>
+                        <div className="action-buttons">
 
-                        <button
-                          className="view-btn"
-                          onClick={() => setSelectedUser(user)}
-                        >
-                          👁 View
-                        </button>
+                          <button
+                            className="view-btn"
+                            onClick={() => setSelectedUser(user)}
+                          >
+                            👁 View
+                          </button>
 
-                        <button
-                          className={
-                            user.status === "active"
-                              ? "deactivate-btn"
-                              : "activate-btn"
-                          }
-                          onClick={() => toggleStatus(user._id)}
-                        >
-                          {user.status === "active"
-                            ? "Deactivate"
-                            : "Activate"}
-                        </button>
+                          <button
+                            className={
+                              user.status === "active"
+                                ? "deactivate-btn"
+                                : "activate-btn"
+                            }
+                            onClick={() => toggleStatus(user._id)}
+                          >
+                            {user.status === "active"
+                              ? "Deactivate"
+                              : "Activate"}
+                          </button>
 
-                      </div>
+                        </div>
+                      </td>
+                    </tr>
+                  ))
+                ) : (
+                  <tr>
+                    <td colSpan="4" style={{ textAlign: "center" }}>
+                      No users found.
                     </td>
                   </tr>
-                ))
-              ) : (
-                <tr>
-                  <td colSpan="4" style={{ textAlign: "center" }}>
-                    No users found.
-                  </td>
-                </tr>
-              )}
-            </tbody>
-          </table>
-         </div>
+                )}
+              </tbody>
+            </table>
+          </div>
         </section>
         {selectedUser && (
           <div className="modal-overlay">

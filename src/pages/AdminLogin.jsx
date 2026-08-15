@@ -23,7 +23,7 @@ const handleAdminLogin = async (e) => {
 
   try {
     const res = await axios.post(
-      "http://localhost:5000/api/auth/admin-login",
+      `${process.env.REACT_APP_API_URL}/api/auth/admin-login`,
       {
         email: email.trim().toLowerCase(),
         password,

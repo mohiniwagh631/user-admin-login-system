@@ -11,6 +11,7 @@
 # Environment Files (DO NOT UPLOAD)
 # =========================================
 
+/.env
 /backend/.env
 /backend/hashPassword.js
 .env

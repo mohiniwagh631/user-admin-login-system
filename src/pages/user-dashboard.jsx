@@ -27,7 +27,7 @@ function UserDashboard() {
   const handleUpdateProfile = async () => {
     try {
       const res = await axios.put(
-        `http://localhost:5000/api/auth/profile/${user._id}`,
+        `${process.env.REACT_APP_API_URL}/api/auth/profile/${user._id}`,
         editData
       );
 
@@ -139,12 +139,12 @@ function UserDashboard() {
             <p>
               {user.createdAt
                 ? new Date(user.createdAt).toLocaleString(
-                    "default",
-                    {
-                      month: "long",
-                      year: "numeric",
-                    }
-                  )
+                  "default",
+                  {
+                    month: "long",
+                    year: "numeric",
+                  }
+                )
                 : "August 2026"}
             </p>
           </div>
