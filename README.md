@@ -1,70 +1,127 @@
-# Getting Started with Create React App
+# SecureAccess – User & Admin Login Management System
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A full-stack **Role-Based Authentication System** built using **React.js, Node.js, Express.js, and MongoDB**. The project provides separate login portals for users and administrators with secure JWT authentication, protected routes, and responsive dashboards.
 
-## Available Scripts
+---
 
-In the project directory, you can run:
+## Project Overview
 
-### `npm start`
+SecureAccess is a role-based login management system where users can register, log in, update their profile, and access a personalized dashboard. Administrators can securely log in, manage registered users, search users, view user details, and activate or deactivate accounts.
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+---
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## Features
 
-### `npm test`
+### User Features
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+- User Registration
+- User Login
+- JWT Authentication
+- Protected User Dashboard
+- Edit Profile
+- Responsive Dashboard
+- Logout Functionality
+- Success Popups using SweetAlert2
 
-### `npm run build`
+### Admin Features
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+- Admin Login
+- Protected Admin Dashboard
+- View Registered Users
+- Real User Count
+- Search Users
+- View User Details Popup
+- Activate/Deactivate Users
+- Responsive Admin Dashboard
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+### Security Features
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+- JWT Authentication
+- Protected Routes
+- Role-Based Access Control
+- Password Hashing using bcrypt
+- Unauthorized Route Protection
 
-### `npm run eject`
+---
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+## Tech Stack
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+### Frontend
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+- React.js
+- React Router DOM
+- Axios
+- SweetAlert2
+- CSS3
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+### Backend
 
-## Learn More
+- Node.js
+- Express.js
+- JWT
+- bcrypt.js
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+### Database
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+- MongoDB Atlas
+- Mongoose
 
-### Code Splitting
+---
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
 
-### Analyzing the Bundle Size
+## Installation
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+### Clone Repository
 
-### Making a Progressive Web App
+### Install Frontend
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+```bash
+npm install
+npm start
+```
 
-### Advanced Configuration
+### Install Backend
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+```bash
+cd backend
+npm install
+npm start
+```
 
-### Deployment
+---
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+## Environment Variables
 
-### `npm run build` fails to minify
+Create a `.env` file inside the `backend` folder.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+```env
+PORT=5000
+MONGO_URI=your_mongodb_connection_string
+JWT_SECRET=your_secret_key
+```
+
+---
+
+
+
+## Testing Completed
+
+- User Registration
+- User Login
+- Admin Login
+- Invalid Credential Validation
+- Protected Routes
+- Logout
+- Profile Update
+- Search Users
+- View User Details
+- Activate/Deactivate Users
+- Mobile Responsiveness
+
+---
+
+
+
+## Author
+
+**Mohini Wagh**
